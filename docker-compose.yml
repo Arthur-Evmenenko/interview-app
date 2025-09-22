@@ -1,0 +1,39 @@
+services:
+  database:
+    image: mariadb:12
+    ports:
+      - 3306:3306
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DATABASE_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DATABASE_NAME}
+      MYSQL_USER: ${DATABASE_USER}
+      MYSQL_PASSWORD: ${DATABASE_PASSWORD}
+    volumes:
+      - database_data:/var/lib/mysql
+    networks:
+      - interview_app_network
+
+  keycloak:
+    image: quay.io/keycloak/keycloak
+    ports:
+      - 8080:8080
+    environment:
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+    volumes:
+      - keycloak_data:/opt/keycloak/data
+    command: start-dev
+    depends_on:
+      - database
+    networks:
+      - interview_app_network
+
+volumes:
+  database_data:
+    driver: local
+  keycloak_data:
+    driver: local
+
+networks:
+  interview_app_network:
+    driver: bridge
