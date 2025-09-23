@@ -1,0 +1,101 @@
+<app-header></app-header>
+
+<div class="poll-details-container">
+  @if (loading()) {
+  <div class="loading">Loading poll...</div>
+  } @else if (error()) {
+  <div class="error">
+    {{ error() }}
+    <button (click)="goBack()">Go Back</button>
+  </div>
+  } @else if (poll()) {
+  <div class="poll-details">
+    <div class="poll-header">
+      <button class="back-btn" (click)="goBack()">← Back to Polls</button>
+      <h1>{{ poll()!.title }}</h1>
+    </div>
+
+    <div class="poll-voting">
+      <!-- Option A -->
+      <div class="vote-option" [class.voted]="voted()">
+        <div class="vote-header">
+          <span class="option-text">{{ poll()!.optionA }}</span>
+          @if (!voted()) {
+          <button
+            class="vote-btn btn-option-a"
+            [disabled]="voting()"
+            (click)="vote(VoteOption.A)"
+          >
+            @if (voting()) { Voting... } @else { Vote A }
+          </button>
+          }
+        </div>
+        @if (voted() || getTotalVotes(poll()!) > 0) {
+        <div class="vote-results">
+          <div class="vote-bar">
+            <div
+              class="vote-fill vote-fill-a"
+              [style.width.%]="
+                getVotePercentage(poll()!.votesA, getTotalVotes(poll()!))
+              "
+            ></div>
+          </div>
+          <div class="vote-stats">
+            <span class="vote-count">{{ poll()!.votesA }} votes</span>
+            <span class="vote-percentage"
+              >({{
+                getVotePercentage(poll()!.votesA, getTotalVotes(poll()!))
+              }}%)</span
+            >
+          </div>
+        </div>
+        }
+      </div>
+
+      <!-- Option B -->
+      <div class="vote-option" [class.voted]="voted()">
+        <div class="vote-header">
+          <span class="option-text">{{ poll()!.optionB }}</span>
+          @if (!voted()) {
+          <button
+            class="vote-btn btn-option-b"
+            [disabled]="voting()"
+            (click)="vote(VoteOption.B)"
+          >
+            @if (voting()) { Voting... } @else { Vote B }
+          </button>
+          }
+        </div>
+        @if (voted() || getTotalVotes(poll()!) > 0) {
+        <div class="vote-results">
+          <div class="vote-bar">
+            <div
+              class="vote-fill vote-fill-b"
+              [style.width.%]="
+                getVotePercentage(poll()!.votesB, getTotalVotes(poll()!))
+              "
+            ></div>
+          </div>
+          <div class="vote-stats">
+            <span class="vote-count">{{ poll()!.votesB }} votes</span>
+            <span class="vote-percentage"
+              >({{
+                getVotePercentage(poll()!.votesB, getTotalVotes(poll()!))
+              }}%)</span
+            >
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+
+    <!-- Total votes and meta info -->
+    <div class="poll-meta">
+      @if (getTotalVotes(poll()!) > 0) {
+      <span class="total-votes">Total votes: {{ getTotalVotes(poll()!) }}</span>
+      }
+      <small>Created: {{ poll()!.createdAt | date : "medium" }}</small>
+    </div>
+  </div>
+  }
+</div>

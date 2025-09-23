@@ -1,0 +1,243 @@
+.polls-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #f0f0f0;
+
+  h2 {
+    margin: 0;
+    color: #333;
+    font-size: 1.75rem;
+    font-weight: 600;
+  }
+
+  .btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    &.btn-primary {
+      background-color: #3b82f6;
+      color: white;
+
+      &:hover {
+        background-color: #2563eb;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+      }
+
+      &:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
+      }
+
+      &:focus {
+        outline: 2px solid #3b82f6;
+        outline-offset: 2px;
+      }
+    }
+  }
+}
+
+.loading {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
+
+.error {
+  color: #d32f2f;
+  text-align: center;
+  padding: 20px;
+  background-color: #ffebee;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.polls-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  .no-polls {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+    padding: 40px;
+  }
+
+  .poll-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+    cursor: pointer;
+    position: relative;
+
+    &:hover {
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+      transform: translateY(-2px);
+      border-color: #3b82f6;
+    }
+
+    h3 {
+      margin: 0 0 15px 0;
+      color: #333;
+      font-weight: 600;
+      font-size: 1.25rem;
+    }
+
+    .poll-options-preview {
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+
+      .option-preview {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 16px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        border: 1px solid #e9ecef;
+        transition: all 0.2s ease;
+
+        &:hover {
+          background-color: #e9ecef;
+        }
+
+        .option-text {
+          font-weight: 500;
+          color: #495057;
+          flex: 1;
+          margin-right: 12px;
+        }
+
+        .vote-count {
+          color: #6c757d;
+          font-size: 0.875rem;
+          font-weight: 600;
+          background-color: #dee2e6;
+          padding: 4px 8px;
+          border-radius: 12px;
+          min-width: 60px;
+          text-align: center;
+        }
+      }
+    }
+
+    .click-indicator {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      color: #6c757d;
+      font-size: 0.875rem;
+      font-weight: 500;
+      opacity: 0.7;
+      transition: all 0.2s ease;
+
+      span {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+    }
+
+    &:hover .click-indicator {
+      opacity: 1;
+      color: #3b82f6;
+    }
+
+    .poll-meta {
+      padding-top: 10px;
+      border-top: 1px solid #f0f0f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+
+      .total-votes {
+        color: #374151;
+        font-weight: 500;
+        font-size: 0.875rem;
+      }
+
+      small {
+        color: #888;
+      }
+    }
+  }
+}
+
+button:not(.btn) {
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #1565c0;
+  }
+
+  &:active {
+    background-color: #0d47a1;
+  }
+}
+
+// Responsive design
+@media (max-width: 640px) {
+  .polls-header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+
+    .btn {
+      width: 100%;
+    }
+  }
+
+  .polls-container {
+    .poll-card {
+      .poll-options-preview {
+        .option-preview {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 8px;
+          text-align: center;
+
+          .vote-count {
+            align-self: center;
+          }
+        }
+      }
+
+      .poll-meta {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .click-indicator {
+        position: static;
+        margin-top: 12px;
+        text-align: center;
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+<header class="header">
+  <div class="header-content">
+    <div class="logo">
+      <h1>QuickPoll</h1>
+    </div>
+
+    <div class="user-actions" *ngIf="isAuthenticated()">
+      <span class="welcome-text"
+        >Welcome, {{ getUserInfo()?.preferred_username || "User" }}!</span
+      >
+      <button class="logout-btn" (click)="logout()">
+        <span class="logout-icon">🚪</span>
+        Logout
+      </button>
+    </div>
+  </div>
+</header>

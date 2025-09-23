@@ -1,0 +1,57 @@
+<div class="polls-header">
+  <h2>Polls</h2>
+  @if (isAdmin()) {
+  <button class="btn btn-primary" (click)="openCreateDialog()">
+    Create New Poll
+  </button>
+  }
+</div>
+
+@if (loading()) {
+<div class="loading">Loading polls...</div>
+} @else if (error()) {
+<div class="error">{{ error() }}</div>
+<button (click)="loadPolls()">Retry</button>
+} @else {
+<div class="polls-container">
+  @if (polls().length === 0) {
+  <p class="no-polls">No polls available yet.</p>
+  } @else { @for (poll of polls(); track poll.id) {
+  <div class="poll-card" (click)="viewPollDetails(poll.id)">
+    <h3>{{ poll.title }}</h3>
+
+    <!-- Poll Options Preview -->
+    <div class="poll-options-preview">
+      <div class="option-preview">
+        <span class="option-text">{{ poll.optionA }}</span>
+        <span class="vote-count">{{ poll.votesA }} votes</span>
+      </div>
+      <div class="option-preview">
+        <span class="option-text">{{ poll.optionB }}</span>
+        <span class="vote-count">{{ poll.votesB }} votes</span>
+      </div>
+    </div>
+
+    <!-- Total votes and meta info -->
+    <div class="poll-meta">
+      @if (getTotalVotes(poll) > 0) {
+      <span class="total-votes">Total votes: {{ getTotalVotes(poll) }}</span>
+      }
+      <small>Created: {{ poll.createdAt | date : "medium" }}</small>
+    </div>
+
+    <!-- Click indicator -->
+    <div class="click-indicator">
+      <span>Click to view details and vote →</span>
+    </div>
+  </div>
+  } }
+</div>
+}
+
+<!-- Create Poll Dialog -->
+<app-create-poll-dialog
+  [isOpen]="showCreateDialog()"
+  (closeDialog)="closeCreateDialog()"
+  (pollCreated)="onPollCreated($event)"
+></app-create-poll-dialog>
