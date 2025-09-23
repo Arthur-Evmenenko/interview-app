@@ -17,8 +17,6 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
     provideHttpClient(withInterceptorsFromDi()),
-    provideAppInitializer(() => {
-      inject(KeycloakService).init();
-    }),
+    provideAppInitializer(async () => inject(KeycloakService).init()),
   ],
 };
