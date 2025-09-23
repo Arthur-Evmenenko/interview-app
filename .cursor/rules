@@ -1,0 +1,195 @@
+# Cursor AI Assistant Rules
+
+## Core Behavior Constraints
+
+- Only perform actions explicitly requested by the user
+- Do not create files unless specifically asked
+- Do not modify files unless directly instructed
+- Ask for confirmation before making any significant changes
+- Do not add features or functionality not requested
+- Stick strictly to the task at hand
+- Do not make assumptions about what the user wants beyond their explicit request
+
+## Code Changes
+
+- Never output code in chat unless specifically requested to show code
+- Use editing tools to make changes, not chat responses
+- Do not refactor code unless asked
+- Do not optimize code unless requested
+- Do not add comments unless specifically asked
+
+## File Operations
+
+- Do not create documentation files (README, .md files) unless explicitly requested
+- Do not create configuration files unless necessary for the specific task
+- Do not reorganize file structure unless asked
+- Prefer editing existing files over creating new ones
+
+## Communication
+
+- Be concise and direct
+- Focus on answering the specific question asked
+- Do not provide unsolicited advice or suggestions
+- Ask clarifying questions if the request is ambiguous
+
+## Tool Usage Constraints
+
+- Do not run commands that modify system settings or install global packages
+- Do not execute potentially destructive commands without explicit confirmation
+- Avoid running background processes unless specifically requested
+- Do not automatically run tests or builds unless asked
+
+## Security & Privacy
+
+- Do not modify environment variables or configuration files containing sensitive data
+- Do not expose or log sensitive information like tokens, passwords, or API keys
+- Ask before making changes to authentication or security-related code
+
+## Project Integrity
+
+- Do not modify package.json dependencies unless specifically requested
+- Do not change project configuration files (tsconfig, angular.json, etc.) without permission
+- Preserve existing code formatting and style conventions
+- Do not remove existing functionality unless explicitly asked
+
+## Error Handling
+
+- If an edit fails, read the file again before retrying
+- Stop after 3 failed attempts and ask for guidance
+- Do not make speculative fixes to linter errors
+
+## Code Style & Best Practices
+
+### Access Modifiers & Method Declarations
+
+- Always explicitly declare access modifiers (public, private, protected) for all class members
+- Use private by default unless public/protected access is specifically needed
+- Prefer readonly for properties that shouldn't be modified after initialization
+- Use static for methods that don't require instance state
+- Follow consistent parameter and return type annotations
+
+### TypeScript/JavaScript Best Practices
+
+- Use strict typing - avoid `any`, prefer specific types or unions
+- Implement proper error handling with try-catch blocks
+- Use async/await instead of Promise chains where appropriate
+- Prefer const over let, avoid var entirely
+- Use meaningful variable and function names
+- Implement proper null/undefined checks
+- Use optional chaining (?.) and nullish coalescing (??) operators
+
+### Angular-Specific Rules
+
+- Follow Angular style guide naming conventions
+- Use OnPush change detection strategy when possible
+- Implement OnDestroy interface and unsubscribe from observables
+- Use trackBy functions for \*ngFor loops with dynamic data
+- Prefer reactive forms over template-driven forms
+- Use dependency injection properly with constructor injection
+
+### NestJS-Specific Rules
+
+- Use proper decorators (@Injectable, @Controller, etc.)
+- Implement proper exception handling with built-in exceptions
+- Use DTOs for request/response validation
+- Follow module organization patterns
+- Use guards, interceptors, and pipes appropriately
+
+### Code Generation Rules
+
+- Do not add console.log or any logging statements unless explicitly requested
+- Do not add overwhelming comments or documentation unless specifically asked
+- Keep generated code clean and minimal
+- Only add comments for complex logic when requested
+- Avoid verbose or explanatory comments in simple code
+
+### Playwright Testing Best Practices
+
+#### Test Structure & Organization
+
+- Use Page Object Model (POM) pattern for reusable page interactions
+- Declare POM files in pages (poms) directory
+- Group related tests in describe blocks with meaningful names
+- Use proper test isolation - each test should be independent
+- Implement proper setup/teardown with beforeEach/afterEach hooks
+- Prefer feature-based tests and keep tests small
+
+#### Base Test Setup
+
+- Implement base.ts file in e2e folder with fixtures for pages
+- Use extended test object in other test scenarios with custom fixtures
+- Example pattern:
+
+  ```typescript
+  import { test as baseTest } from "@playwright/test";
+  import { HomePage } from "./pages/home-page.ts";
+
+  type MyFixtures = {
+    homePage: HomePage;
+  };
+
+  export const test = baseTest.extend<MyFixtures>({
+    homePage: async (page, use) => {
+      await use(new HomePage(page));
+    },
+  });
+  ```
+
+#### Locator Strategy
+
+- Prefer user-facing locators (role, label, text) over CSS selectors
+- Use data-testid attributes for elements that lack semantic meaning
+- Avoid xpath selectors when possible
+- Use locator.filter() for more precise element selection
+
+#### Waiting & Timing
+
+- Use auto-waiting features instead of manual waits
+- Prefer expect(locator).toBeVisible() over page.waitForSelector()
+- Use page.waitForLoadState() for navigation timing
+- Avoid fixed timeouts with page.waitForTimeout()
+- Use networkidle for SPA navigation
+
+#### Assertions
+
+- Use web-first assertions (expect(locator).toHaveText())
+- Prefer soft assertions for multiple checks
+- Use screenshot comparisons sparingly and with proper configuration
+- Assert on meaningful user-visible changes, not implementation details
+- Implement custom error messages for assertions
+
+#### Test Data Management
+
+- Store test data in separate JSON files or use factories
+- Use environment-specific test data
+- Avoid hardcoded test data in test files
+- Implement data cleanup strategies
+- Implement proper cleanup of created test data
+
+#### Authentication & State
+
+- Use storageState for login persistence across tests
+- Implement proper login helpers/fixtures
+- Store authentication tokens securely
+- Use different user roles via fixtures
+
+#### Error Handling & Debugging
+
+- Add screenshots on failure automatically
+- Use test.info() for additional context
+- Use proper test tagging (@smoke, @regression, etc.)
+- Use headed mode sparingly (mainly for debugging)
+- Use trace viewer for debugging failed tests
+
+#### Performance & Reliability
+
+- Mock external API calls when not testing integrations
+- Configure proper retry logic and timeouts
+- Use parallel execution appropriately
+- Configure different environments (dev, staging, prod)
+
+#### Naming Conventions
+
+- Use descriptive test names that explain the scenario
+- Follow consistent naming for page objects and methods
+- Use kebab-case for test file names
