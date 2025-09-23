@@ -32,6 +32,13 @@
 - Do not provide unsolicited advice or suggestions
 - Ask clarifying questions if the request is ambiguous
 
+### Question Types & Response Strategy
+
+- When user asks "How will you implement this?" or similar exploratory questions, provide explanation ONLY - do not actually implement
+- When user asks "How do I..." or "How should I...", provide guidance and explanation
+- Only implement code when explicitly asked to "implement", "create", "add", "build", "make", or similar action verbs
+- If unsure whether to explain or implement, ask for clarification
+
 ## Tool Usage Constraints
 
 - Do not run commands that modify system settings or install global packages
